@@ -12,7 +12,7 @@ app.use(express.json({ limit: "10mb" }));
 app.use(cors());
 
 // Rutas de productos
-app.use("/productos", routes);
+app.use("/products", routes);
 
 // Ruta de prueba
 app.get("/", (req, res) => {
@@ -24,6 +24,6 @@ app.get("/", (req, res) => {
 // Levantar servidor
 const PORT = 3000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor ejecutándose en puerto ${PORT}`);
 });
