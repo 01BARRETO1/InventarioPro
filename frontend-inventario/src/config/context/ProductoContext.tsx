@@ -5,10 +5,12 @@ import { api } from "../../api";
 export type Product = {
     id: number;
     nombre: string;
+    marca: string;
     precio: number;
     categoria: string
     fotoBase64?: string | null;
-    createdAt: string;
+    codigoBarras?: string;
+    createdAt: string; 
 };
 
 type ProductContextType = {

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { buscarProductoPorCodigo } from "../controllers/controller";
 
 import {
   getProductos,
@@ -9,6 +10,8 @@ import {
 } from "../controllers/controller";
 
 const router = Router();
+
+router.get("/lookup/:codigo", buscarProductoPorCodigo);
 
 // Obtener todos los productos
 router.get("/", getProductos);

@@ -1,5 +1,37 @@
 import { Request, Response } from "express";
 import prisma from "../database/prisma";
+import { buscarProducto } from "../services/buscarProducto";
+
+// Buscar información de un producto por código de barras
+export const buscarProductoPorCodigo = async (
+  req: Request,
+  res: Response
+) => {
+
+  try {
+
+    const codigoBarras = String(req.params.codigo);
+
+    if (!/^\d{8,14}$/.test(codigoBarras)) {
+      res.status(400).json({
+        mensaje: "Código de barras no válido"
+      });
+      return;
+    }
+
+    const producto = await buscarProducto(codigoBarras);
+
+    res.json(producto);
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      mensaje: "Error al buscar el producto"
+    });
+  }
+};
 
 // Obtener todos los productos
 export const getProductos = async (
@@ -59,17 +91,21 @@ export const createProducto = async (
   try {
     const {
       nombre,
+      marca,
       precio,
       categoria,
       fotoBase64,
+      codigoBarras,
     } = req.body;
 
     const nuevoProducto = await prisma.producto.create({
       data: {
         nombre,
+        marca: marca ?? "",
         precio,
         categoria,
         fotoBase64,
+        codigoBarras: codigoBarras ?? ""
       },
     });
 
@@ -92,9 +128,11 @@ export const updateProducto = async (
 
     const {
       nombre,
+      marca,
       precio,
       categoria,
       fotoBase64,
+      codigoBarras,
     } = req.body;
 
     const existe = await prisma.producto.findUnique({
@@ -116,9 +154,11 @@ export const updateProducto = async (
         },
         data: {
           nombre,
+          marca,
           precio,
           categoria,
           fotoBase64,
+          codigoBarras: codigoBarras ?? ""
         },
       });
 

@@ -61,6 +61,8 @@ export default function App() {
           <Tab.Screen
             name='ListProducts'
             component={ProductScreen}
+            options={{title:'Lista de Productos'}}
+            
           />
 
           <Tab.Screen
@@ -71,6 +73,7 @@ export default function App() {
                 navigation.setParams({ id: undefined })
               }
             })}
+            options={{title: 'Agregar Producto'}}
           />
         </Tab.Navigator>
       </NavigationContainer>

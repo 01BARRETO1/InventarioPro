@@ -16,8 +16,10 @@ datasource db {
 model Producto {
 id Int @id @default(autoincrement())
 nombre String
+marca String @default("")
 precio Float
 categoria String
 fotoBase64 String? 
 createdAt DateTime @default(now())
+codigoBarras String @default("")
 }
